@@ -22,6 +22,8 @@ src/simpleks.py     revised simplex dua fase from scratch + validasi vs HiGHS
 src/banding_solver.py  perbandingan metode solver & uji skala horizon
 src/grafik.py       grafik untuk laporan/salindia -> output/gambar/
 run_all.py          jalankan semua langkah di atas sekaligus
+replikasi_lp_npk.ipynb  notebook mandiri (reproducible) berisi seluruh alur replikasi & perluasan
+app.py              dasbor interaktif Streamlit (hasil S0-S3 per halaman & analisis sensitivitas)
 data_raw/           3 file Excel mentah (realisasi bahan baku + CRU)
 data_clean/         harga bulanan bersih (USD/t) + log sumber tiap sel
 output/             hasil replikasi (CSV)
@@ -32,6 +34,10 @@ Butuh Python 3.10 atau lebih baru.
 ```
 pip install -r requirements.txt
 python run_all.py
+```
+Untuk menjalankan dasbor interaktif Streamlit saat demonstrasi/presentasi:
+```
+streamlit run app.py
 ```
 `run_all.py` menjalankan semua langkah berurutan (total sekitar 2 menit, paling lama di `banding_solver.py`).
 Bisa juga dijalankan satu per satu:
