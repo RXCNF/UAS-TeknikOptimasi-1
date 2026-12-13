@@ -1,0 +1,66 @@
+=== 1. STRONG DUALITY (S3, 2024) ===
+Primal: min (-Z) = -257,786,425.53  ->  Z* = 257,786,425.53 USD
+Dual  : max      = -257,786,425.53
+Selisih primal-dual = 0.000001 USD  (relatif 3.47e-15)
+Ukuran: primal 240 variabel x 96 kendala; dual 492 variabel x 240 kendala
+
+=== 2. COMPLEMENTARY SLACKNESS (nilai maks pelanggaran, idealnya ~0) ===
+  kapasitas: mu_t x slack_t                     0.00e+00
+  batas bawah: alpha_j x (z_j - l_j)            0.00e+00
+  batas atas: beta_j x (u_j - z_j)              0.00e+00
+  kelayakan dual: |c - A'y - alpha - beta|      1.42e-13
+
+=== 3a. HARGA BAYANGAN BAHAN BAKU (dual pers. 5), USD/t ===
+Aturan: jika dibeli di bulan t (y>0) maka harga bayangan = harga beli; jika < harga beli, bahan bulan itu
+lebih murah dipasok dari stok bulan sebelumnya (beli lebih awal + biaya simpan).
+        Bahan  Harga beli rata2  Harga bayangan rata2  Bulan dipasok dari stok  Hemat maks/t  Bulan beli  Bulan ada stok
+         Urea            355.98                355.98                        0          0.00          12               0
+           ZA            147.15                147.15                        0          0.00          12               2
+  Asam sulfat             28.21                 28.21                        0          0.00          12               5
+          KCl            302.19                302.19                        0          0.00          12               0
+  Asam fosfat            533.21                532.30                        1         10.84          11               3
+       Amonia            393.26                392.23                        2          7.14          10               3
+Batuan fosfat            145.29                145.29                        0          0.00          12               3
+Cek teori: maks |harga - harga bayangan| pada bulan yang ada pembelian = 0.00e+00
+
+=== 3b. NILAI GUDANG (dual batas atas stok), USD per ton ruang per bulan ===
+                    Kapasitas gudang (t) Bulan gudang penuh Nilai +1 t gudang sepanjang tahun (USD)
+Urea           n/a (tidak bisa disimpan)                  -                                       -
+ZA                               50011.0                  2                                   26.06
+Asam sulfat                      46710.0                  5                                   35.84
+KCl                              38697.0                  0                                     0.0
+Asam fosfat                      49671.0                  2                                   26.87
+Amonia                           24027.0                  1                                   14.51
+Batuan fosfat                      305.0                  3                                   45.71
+
+=== 3c. HARGA BAYANGAN BAND MIX (dual pers. 8) ===
+              Bulan di batas atas  Nilai +1 t batas atas (USD/t, rata2)  Bulan di batas bawah  Biaya +1 t batas bawah (USD/t, rata2)
+NPK 15-10-12                    0                                  0.00                     0                                   0.00
+NPK 15-15-15                   12                                 59.68                     0                                   0.00
+NPS                             0                                  0.00                    12                                 100.40
+DAP                             1                                  1.36                    11                                 120.76
+SP-36                          12                                 70.20                     0                                   0.00
+SP-20                          12                                173.79                     0                                   0.00
+Catatan: SP-20 punya band [0,0] karena tidak diproduksi di 2024 (R=0); dualnya = margin yang 'hilang' per ton.
+
+=== 3d. SHADOW PRICE KAPASITAS: dual vs beda hingga +-100 t (USD per t T15-eq) ===
+Bulan  Dual (HiGHS)  Beda hingga kiri  Beda hingga kanan
+  Jan        125.68            125.68             125.68
+  Feb        135.37            135.37             135.37
+  Mar        124.29            124.29             124.29
+  Apr        123.54            123.54             123.54
+  Mei        124.87            124.87             124.87
+  Jun        128.27            128.27             128.27
+  Jul        113.73            113.73             113.73
+  Agu        110.25            110.25             110.25
+  Sep         96.39             96.39              96.39
+  Okt         59.24             59.24              59.24
+  Nov         52.00             52.00              52.00
+  Des         53.99             53.99              53.99
+Unik (kiri = kanan = dual) di 12 dari 12 bulan
+
+=== 4. SENSITIVITAS PARAMETRIK (Z, juta USD) ===
+  kapasitas_K  : 0.8->204.42, 0.82->211.04, 0.84->216.24, 0.86->221.43, 0.88->226.63, 0.9->231.82, 0.92->237.02, 0.94->242.21, 0.96->247.41, 0.98->252.60, 1->257.79, 1.02->262.95, 1.04->268.10, 1.06->273.25, 1.08->278.41, 1.1->283.56, 1.12->288.71, 1.14->293.87, 1.16->299.02, 1.18->302.86, 1.2->304.25
+  band_delta   : 0->254.43, 0.05->255.27, 0.1->256.11, 0.15->256.95, 0.2->257.79, 0.25->258.63, 0.3->259.46, 0.4->261.14, 0.5->262.82
+  gudang_bulan : 0->252.28, 0.25->253.66, 0.5->255.04, 0.75->256.42, 1->257.79, 1.5->259.51, 2->261.20, 3->263.30
+  holding_eta  : 0.005->259.42, 0.01->258.83, 0.02->257.79, 0.03->256.83, 0.04->256.02, 0.05->255.23
